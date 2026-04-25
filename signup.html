@@ -78,6 +78,19 @@
             const role = document.getElementById('signup-role').value;
 
             try {
+                if (window.IS_STATIC_MODE) {
+                    // Simulate successful registration for static hosting
+                    localStorage.setItem('userName', name);
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userRole', role);
+                    localStorage.setItem('authAction', 'signup');
+                    
+                    setTimeout(() => {
+                        window.location.href = role === 'seller' ? "seller.html" : "welcome.html";
+                    }, 500);
+                    return;
+                }
+
                 const response = await fetch(API_BASE_URL + '/api/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },

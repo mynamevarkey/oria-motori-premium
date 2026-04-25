@@ -6,6 +6,14 @@ let currentTab = 'seller';
 
 async function fetchRequests() {
     try {
+        if (window.IS_STATIC_MODE) {
+            sellerRequests = [
+                { id: "req1", partName: "Carbon Wing", sellerName: "Marco", sellerEmail: "marco@ex.com", price: 1200, carModel: "porsche", image: "porsche.webp" },
+                { id: "req2", partName: "V8 Crankshaft", sellerName: "Luigi", sellerEmail: "luigi@ex.com", price: 2500, carModel: "ferrari", image: "ferrari.webp" }
+            ];
+            if (currentTab === 'seller') renderRequests();
+            return;
+        }
         const response = await fetch(API_BASE_URL + '/api/seller-requests');
         const data = await response.json();
         sellerRequests = data.requests;
@@ -17,6 +25,13 @@ async function fetchRequests() {
 
 async function fetchInspections() {
     try {
+        if (window.IS_STATIC_MODE) {
+            inspectionItems = [
+                { id: "insp1", partName: "Forged Pistons", sellerName: "Sarah", sellerEmail: "sarah@ex.com", price: 800, carModel: "bmw", image: "bmw.webp" }
+            ];
+            if (currentTab === 'inspect') renderRequests();
+            return;
+        }
         const response = await fetch(API_BASE_URL + '/api/admin/inspections');
         const data = await response.json();
         inspectionItems = data.inspections;
@@ -28,6 +43,13 @@ async function fetchInspections() {
 
 async function fetchCheckouts() {
     try {
+        if (window.IS_STATIC_MODE) {
+            checkoutItems = [
+                { id: "sale1", total: 15000, user_email: "vip@customer.com", date: new Date().toISOString(), items: [{ name: "Engine Assembly", quantity: 1, price: 15000 }] }
+            ];
+            if (currentTab === 'checkouts') renderRequests();
+            return;
+        }
         const response = await fetch(API_BASE_URL + '/api/admin/checkouts');
         const data = await response.json();
         checkoutItems = data.checkouts;
@@ -134,6 +156,25 @@ window.handleAction = async function (id, action, type) {
     if (!req) return;
 
     try {
+        if (window.IS_STATIC_MODE) {
+            // Simulate success
+            if (action === 'inspect') {
+                alert(`Sent ${req.partName || req.name} to the Inspection Board.`);
+            } else if (action === 'approve') {
+                alert(`Approved ${req.partName || req.name}. It is now live in the ${req.carModel} store!`);
+            } else {
+                alert(`Declined ${req.partName || req.name}.`);
+            }
+
+            if (type === 'seller') {
+                sellerRequests = sellerRequests.filter(r => r.id !== id);
+            } else {
+                inspectionItems = inspectionItems.filter(r => r.id !== id);
+            }
+            renderRequests();
+            return;
+        }
+
         const response = await fetch(API_BASE_URL + endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

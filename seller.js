@@ -46,11 +46,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fetch Dashboard Data (Balance and Notifications)
     async function fetchDashboardData() {
         try {
+            if (window.IS_STATIC_MODE) {
+                // Mock data for static hosting
+                const mockData = {
+                    balance: 12450.75,
+                    notifications: [
+                        { id: 1, message: "Engine Block #A4 sold to Marcus V.", amount: 4500.00, date: new Date().toISOString(), read: false },
+                        { id: 2, message: "Carbon Fiber Diffuser shipped", amount: 1200.00, date: new Date(Date.now() - 86400000).toISOString(), read: true },
+                        { id: 3, message: "New quote request for BMW M3 wheels", amount: 800.00, date: new Date(Date.now() - 172800000).toISOString(), read: true }
+                    ],
+                    products: [
+                        { id: 101, partName: "V10 Intake Manifold", carModel: "lamborghini", price: 3200.00, status: "Active", image: "lambo.webp" },
+                        { id: 102, partName: "Ceramic Brake Kit", carModel: "porsche", price: 5600.00, status: "Sold", image: "porsche.webp" }
+                    ]
+                };
+                updateDashboardUI(mockData);
+                return;
+            }
+
             const response = await fetch(API_BASE_URL + `/api/seller/dashboard/${userEmail}`);
             if (response.ok) {
                 const data = await response.json();
-                
-                // Update Balance
+                updateDashboardUI(data);
+            }
+        } catch (err) {
+            console.error("Failed to fetch dashboard data:", err);
+        }
+    }
+
+    function updateDashboardUI(data) {
                 document.getElementById('seller-balance').innerText = data.balance.toFixed(2);
                 
                 // Update Notification count (unread only)

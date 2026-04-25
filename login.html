@@ -106,6 +106,25 @@
             const password = document.getElementById('password').value;
 
             try {
+                if (window.IS_STATIC_MODE) {
+                    // Simulate successful login for static hosting
+                    localStorage.setItem('userName', email.split('@')[0]);
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userRole', 'customer'); // Default to customer for static demo
+                    localStorage.setItem('authAction', 'login');
+                    
+                    gsap.to(".form-pane", { xPercent: 100, duration: 1, ease: "power4.in" });
+                    gsap.to(".illustration-pane", {
+                        xPercent: -100,
+                        duration: 1,
+                        ease: "power4.in",
+                        onComplete: () => {
+                            window.location.href = 'welcome.html';
+                        }
+                    });
+                    return;
+                }
+
                 const response = await fetch(API_BASE_URL + '/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
