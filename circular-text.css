@@ -1,0 +1,59 @@
+.circular-text-logo {
+    position: fixed;
+    top: 30px;
+    left: 40px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-family: 'Inter', sans-serif;
+    color: var(--circular-color, #fff);
+    cursor: pointer;
+    z-index: 1000;
+    animation: spin-circular 20s linear infinite;
+    display: flex;
+    justify-content: center;
+}
+
+.circular-text-logo:hover {
+    animation-duration: 5s;
+    /* speedUp equivalent */
+}
+
+@keyframes spin-circular {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.circular-text-logo span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1ch;
+    margin-left: -0.5ch;
+    display: inline-block;
+    font-size: 14px;
+    transform-origin: 50% 55px;
+    /* radius */
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0, 0, 0, 1);
+}
+
+@media (max-width: 768px) {
+    .circular-text-logo {
+        top: 15px;
+        left: 15px;
+        width: 80px;
+        height: 80px;
+    }
+
+    .circular-text-logo span {
+        transform-origin: 50% 40px;
+        font-size: 11px;
+    }
+}

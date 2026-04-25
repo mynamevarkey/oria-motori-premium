@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Ácero | Built From Legends</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="circular-text.css">
+    <script src="api-config.js"></script>
+</head>
+
+<body>
+    <!-- Premium Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-brand">oria motori</div>
+
+        <div class="loader-progress-bar">
+            <div class="loader-progress" id="load-bar"></div>
+        </div>
+
+        <div class="loading-counter">
+            <span class="percentage" id="load-pct">0</span><span style="opacity: 0.5">%</span>
+        </div>
+    </div>
+
+    <!-- Premium Circular Logo -->
+    <div class="circular-text-logo" data-text="PREMIUM*COMPONENTS* " style="--circular-color: #ffffff;"></div>
+
+    <!-- Premium Brand Identity -->
+    <div class="brand-logo">oria motori</div>
+
+    <!-- Premium Liquid Metal Navigation -->
+    <div class="glass-nav">
+        <a href="signup.html" class="liquid-metal-btn">Get Started</a>
+        <a href="login.html" class="liquid-metal-btn btn-icon">⚙</a>
+    </div>
+
+    <div class="scroll-container">
+        <canvas id="scroll-canvas"></canvas>
+
+        <!-- STORYTELLING PANELS (NO GLASS SQUARES) -->
+        <div class="content-overlay">
+            <div class="panel" id="panel-1">
+                <h1>A Legacy Forged<br>in Steel and Speed.</h1>
+                <p>Where raw materials breathe their first breath of life, transforming into legends that command the
+                    asphalt.</p>
+            </div>
+            <div class="panel" id="panel-2">
+                <h1>Precision Engineered.<br>Hand Selected.</h1>
+                <p>Every uncompromising component is chosen not just for its function, but for its unmistakable soul.
+                </p>
+            </div>
+            <div class="panel" id="panel-3">
+                <h1>Unleashing Raw,<br>Untamed Dynamics.</h1>
+                <p>Beneath the pristine exterior lies an orchestra of mechanical perfection, waiting to be unleashed.
+                </p>
+            </div>
+            <div class="panel" id="panel-4">
+                <h1>Curated Excellence<br>for the Elite.</h1>
+                <p>Sourcing only the rarest OEM and elite aftermarket masterpieces from across the globe, for those who
+                    demand the zenith of quality.</p>
+            </div>
+            <div class="panel" id="panel-5">
+                <h1>Bespoke Guidance<br>for Master Builders.</h1>
+                <p>A private consultation tailored to your vision. We hand-guide you through the sacred art of
+                    automotive mastery.</p>
+            </div>
+            <div class="panel" id="panel-6">
+                <h1>We Source.<br>You Build.<br>They Stare.</h1>
+                <p>Experience the art of the effortless. Redefining the standard of luxury.</p>
+                <button class="cta-button" onclick="window.location.href='selection.html'">Browse the Fleet</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <p>EXPLORE THE GRID</p>
+    </div>
+
+    <!-- Scroll Group Dots -->
+    <div class="scroll-group">
+        <div class="scroll-dot active"></div>
+        <div class="scroll-dot"></div>
+        <div class="scroll-dot"></div>
+        <div class="scroll-dot"></div>
+        <div class="scroll-dot"></div>
+        <div class="scroll-dot"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="circular-text.js"></script>
+</body>
+
+</html>
