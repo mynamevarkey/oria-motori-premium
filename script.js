@@ -28,12 +28,7 @@ function updateLoader() {
     const loadBar = document.getElementById('load-bar');
     if (loadBar) loadBar.style.width = pct + "%";
 
-    if (loadedCount === frameCount) {
-        setTimeout(() => {
-            const preloader = document.getElementById('preloader');
-            if (preloader) preloader.classList.add('fade-out');
-        }, 1500);
-    }
+    // Preloader fade-out logic removed
 }
 
 // Progressive Preload Sequence - Liquid Smooth Batching
