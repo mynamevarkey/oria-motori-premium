@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automotive Parts - Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signup.css">
+    <script src="api-config.js"></script>
+    <link rel="stylesheet" href="circular-text.css">
+</head>
+
+<body>
+    <!-- Premium Circular Logo -->
+    <div class="circular-text-logo" data-text="PREMIUM*COMPONENTS* " style="--circular-color: #00459c;"></div>
+
+    <div class="signup-wrapper">
+        <div class="signup-panel">
+            <h2 class="signup-title">Create your account</h2>
+            <p class="signup-subtitle">
+                Join our automotive parts community.
+            </p>
+
+            <form class="signup-form" id="api-signup-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label>E-mail</label>
+                    <input type="email" id="signup-email" placeholder="user.name@exnall.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="•••••••••••••" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Role</label>
+                    <select id="signup-role" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; background: white;">
+                        <option value="customer">Customer (Buy Parts)</option>
+                        <option value="seller">Seller (Sell Parts)</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">I agree to the terms of service</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+
+            <div class="signup-footer">
+                Already a member? <a href="login.html">Sign in</a>
+            </div>
+        </div>
+    </div>
+    <script src="circular-text.js"></script>
+    <script>
+        document.getElementById('api-signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerText = "Connecting...";
+            btn.disabled = true;
+
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const role = document.getElementById('signup-role').value;
+
+            try {
+                const response = await fetch(API_BASE_URL + '/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('userName', name);
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userRole', role);
+                    localStorage.setItem('authAction', 'signup');
+                    
+                    if (role === 'seller') {
+                        window.location.href = "seller.html";
+                    } else {
+                        window.location.href = "welcome.html";
+                    }
+                } else {
+                    alert("Error: " + data.detail);
+                }
+            } catch (err) {
+                alert("API connection failed. Make sure the FastAPI python backend is running!");
+                console.error(err);
+            } finally {
+                btn.innerText = "Create Account";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

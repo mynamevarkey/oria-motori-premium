@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Automotive Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="seller.css">
+    <script src="api-config.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">ORIA <span>MOTORI</span></h1>
+                <p class="tagline">Seller Network</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="overview">
+                    <span class="nav-icon">📊</span> Overview
+                </a>
+                <a href="#" class="nav-item" data-tab="products">
+                    <span class="nav-icon">📦</span> My Products
+                </a>
+                <a href="#" class="nav-item" data-tab="submit">
+                    <span class="nav-icon">➕</span> Push Item
+                </a>
+                <a href="#" class="nav-item" data-tab="notifications">
+                    <span class="nav-icon">🔔</span> Notifications <span class="badge" id="notif-badge">0</span>
+                </a>
+                <a href="index.html" class="nav-item logout">
+                    <span class="nav-icon">🚪</span> Sign Out
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar-initials">S</div>
+                    <div class="user-details">
+                        <h3 id="seller-name-header">Seller Name</h3>
+                        <p id="seller-email-header">seller@example.com</p>
+                    </div>
+                </div>
+                <div class="balance-card">
+                    <p class="balance-label">Withdrawable Balance</p>
+                    <h2 class="balance-amount">$<span id="seller-balance">0.00</span></h2>
+                    <p class="balance-status">Status: <span class="status-active">Active</span></p>
+                </div>
+            </header>
+
+            <div class="tab-content" id="overview-tab">
+                <section class="overview-grid">
+                    <div class="stat-card">
+                        <h3>Total Sales</h3>
+                        <p class="stat-value" id="total-sales-count">0</p>
+                        <p class="stat-trend">+0% this month</p>
+                    </div>
+                </section>
+
+                <section class="recent-sales">
+                    <h2>Recent Notifications</h2>
+                    <div class="notification-list" id="dashboard-notif-list">
+                        <!-- Notifications will be injected here -->
+                        <div class="empty-state">No recent activity</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tab-content hidden" id="products-tab">
+                <section class="products-section">
+                    <div class="section-header">
+                        <h2>My Products</h2>
+                        <p>Track the status of your uploaded parts.</p>
+                    </div>
+                    <div class="product-grid" id="seller-product-list">
+                        <!-- Products with status tags will be injected here -->
+                        <div class="empty-state">No products found. Start by pushing a new item!</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tab-content hidden" id="submit-tab">
+                <section class="form-section">
+                    <div class="form-card">
+                        <h2>Push New Item</h2>
+                        <p>Submit a new part to the admin for approval.</p>
+                        <form id="seller-form" class="seller-form">
+                            <div class="form-group">
+                                <label for="partImage">Accessory Photo</label>
+                                <div class="file-drop-area" id="file-drop-area">
+                                    <span class="fake-btn">Choose file</span>
+                                    <span class="file-msg">or drag and drop here</span>
+                                    <input type="file" id="partImage" accept="image/*" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="partName">Item Name</label>
+                                    <input type="text" id="partName" placeholder="e.g. Carbon Fiber Wing" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="partPrice">Price (USD)</label>
+                                    <input type="number" id="partPrice" placeholder="1200" min="1" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="carModel">Compatible Model</label>
+                                <select id="carModel" required>
+                                    <option value="" disabled selected>Select a car...</option>
+                                    <option value="lambo">Lamborghini</option>
+                                    <option value="ferrari">Ferrari</option>
+                                    <option value="porsche">Porsche</option>
+                                    <option value="bmw">BMW</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="submit-btn highlight">Push for Approval</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tab-content hidden" id="notifications-tab">
+                <section class="all-notifications">
+                    <div class="notifications-header">
+                        <h2>All Notifications</h2>
+                        <button id="mark-all-read" class="text-btn">Mark all read</button>
+                    </div>
+                    <div class="notification-full-list" id="notif-full-list">
+                        <!-- Full list of notifications -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3>Submission Received</h3>
+            <p>Your item has been sent to the admin dashboard. You will receive a notification once it is approved and pushed to the marketplace.</p>
+            <button class="close-modal-btn">Got it</button>
+        </div>
+    </div>
+
+    <script src="seller.js"></script>
+</body>
+
+</html>

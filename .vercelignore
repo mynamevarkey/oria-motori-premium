@@ -1,0 +1,10 @@
+# Exclude the multi-gigabyte raw image frame directories from Vercel deployment uploads
+_MConverter.eu_Headlight_turning_on_slowly_car_delpmaspu_
+_MConverter.eu_Car_headlight_turn_on_off_delpmaspu_
+_MConverter.eu_Drlsl_lighting_up_delpmaspu_ (1)
+_MConverter.eu_post1
+ffmpeg.zip
+ffmpeg-master-latest-win64-gpl
+ffmpeg.exe
+.venv
+__pycache__

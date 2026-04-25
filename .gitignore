@@ -1,0 +1,20 @@
+# Env and logs
+.venv/
+__pycache__/
+*.log
+.vercel/
+
+# Original Heavy Assets (Ignore for GitHub to remain buttery smooth)
+*.png
+# Except for one or two specific UI elements if needed, but better to use WebP for everything
+!seller_dashboard_bg.webp
+
+# IDE
+.vscode/
+.idea/
+.gemini/
+.antigravity/
+
+# Cloudflare / Vercel secrets
+.env
+.env.local

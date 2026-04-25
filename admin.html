@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Vision OS</title>
+    <!-- San Francisco Pro inspired font / Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+    <script src="api-config.js"></script>
+</head>
+
+<body>
+    <!-- Environmental Background (Apple Vision Pro style background) -->
+    <div class="environment-bg"></div>
+
+    <div class="vision-container">
+        <!-- Sidebar Navigation -->
+        <nav class="vision-sidebar">
+            <div class="vision-logo">Admin Center</div>
+            <ul class="vision-nav-links">
+                <li class="active" id="nav-seller-requests" onclick="switchTab('seller')"><span class="icon">📦</span>
+                    Seller Requests</li>
+                <li id="nav-inspections" onclick="switchTab('inspect')"><span class="icon">🔍</span> Inspections</li>
+                <li id="nav-checkouts" onclick="switchTab('checkouts')"><span class="icon">💳</span> Checkouts</li>
+                <li><span class="icon">👥</span> Users</li>
+                <li><span class="icon">⚙️</span> Settings</li>
+            </ul>
+            <button class="vision-btn logout-btn">Logout</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="vision-main">
+            <header class="vision-header">
+                <h1 id="page-title">Seller Requests</h1>
+                <p id="page-desc">Review and approve new part listings from sellers.</p>
+            </header>
+
+            <div class="vision-content">
+                <div class="requests-grid" id="requests-grid">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

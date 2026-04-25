@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile</title>
+    <!-- San Francisco Pro inspired font / Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="profile.css">
+    <script src="api-config.js"></script>
+</head>
+
+<body>
+    <div class="background-canvas"></div>
+    <div class="container">
+
+        <!-- Glassmorphism Profile Setup Panel -->
+        <div class="glass-panel profile-setup">
+            <div class="panel-header">
+                <h2>Complete Your Profile</h2>
+                <p>Personalize your account and enter shipping details.</p>
+            </div>
+
+            <form id="profile-form" class="profile-form">
+
+                <div class="avatar-section">
+                    <label>Choose your Avatar</label>
+                    <div class="avatar-grid" id="avatar-grid">
+                        <!-- JS renders avatar selections here -->
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group flex-1">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="profileAddress">Shipping Address</label>
+                    <input type="text" id="profileAddress" placeholder="e.g. 1500 Fast Lane, Speed City, CA 90210"
+                        required>
+                    <small style="margin-top: 5px;">We'll use this securely for any custom part deliveries.</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="profileBio">Bio (Optional)</label>
+                    <textarea id="profileBio" rows="3" placeholder="Tell us about your ride..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="finish-btn">Finish Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+
+</html>

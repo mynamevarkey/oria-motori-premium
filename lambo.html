@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamborghini Reveal Experience</title>
+
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="circular-text.css">
+    <script src="api-config.js"></script>
+</head>
+
+<body>
+    <!-- Premium Circular Logo -->
+    <div class="circular-text-logo" data-text="PREMIUM*COMPONENTS* " style="--circular-color: #ffffff;"></div>
+
+    <!-- Home Icon to Return to Selection Menu -->
+    <a href="selection.html" class="home-icon-link" aria-label="Return to Selection">
+        <svg fill="none" class="animated-home-icon" height="28" stroke="currentColor" stroke-linecap="round"
+            stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path class="home-door-path" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        </svg>
+    </a>
+
+    <div class="scroll-container">
+        <canvas id="scroll-canvas"></canvas>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+        <p>Scroll to explore</p>
+    </div>
+
+    <!-- Parts Store Section appended to the end of scroll -->
+    <section class="parts-store" id="parts-store">
+        <div class="store-header">
+            <h2>Lamborghini Parts Catalog</h2>
+            <div class="cart-icon" id="cart-btn">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </div>
+        </div>
+
+        <div class="parts-grid" id="parts-grid">
+            <!-- Rendered dynamically by JS -->
+        </div>
+    </section>
+
+    <!-- Shopping Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <h3>Your Cart</h3>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total: $<span id="cart-total-price">0</span></div>
+            <div class="cart-actions">
+                <button class="glass-btn" id="close-cart">Close</button>
+                <button class="glass-btn signup-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Success Modal -->
+    <div class="cart-modal" id="success-modal">
+        <div class="cart-content" style="text-align: center;">
+            <div style="font-size: 60px; margin-bottom: 20px;">🏎️</div>
+            <h3 style="border: none; padding: 0;">Checkout Successful!</h3>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 30px; font-size: 1.1rem;" id="success-message">Thank
+                you for your purchase.</p>
+            <button class="glass-btn signup-btn" id="close-success-modal" style="width: 100%;">Continue
+                Shopping</button>
+        </div>
+    </div>
+
+    <!-- GSAP and ScrollTrigger for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="lambo.js"></script>
+    <script src="circular-text.js"></script>
+</body>
+
+</html>

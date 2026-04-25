@@ -1,0 +1,10 @@
+Pillow
+psutil
+fastapi
+uvicorn
+pymongo
+bcrypt
+pydantic
+passlib
+python-multipart
+pydantic[email]

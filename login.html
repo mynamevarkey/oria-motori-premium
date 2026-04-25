@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Ácero | Secure Login</title>
+    <link rel="stylesheet" href="Panchang_Complete/Fonts/WEB/css/panchang.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="api-config.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="login-container">
+        <!-- Left Side: 3D Illustration / Blueprint -->
+        <div class="illustration-pane">
+            <div id="webgl-container"></div>
+            <div class="vignette"></div>
+            <div class="info-overlay">
+                <span class="tag">SECURE ACCESS</span>
+                <h3>Precision Engineering Portal</h3>
+                <p>Authenticating your connection to the Casa Ácero manufacturing grid.</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="form-pane">
+            <div class="form-noise"></div>
+            <div class="form-content">
+                <header>
+                    <a href="index.html" class="logo-back">CASA ÁCERO</a>
+                    <h1>Initialize Access</h1>
+                    <p>Enter your credentials to manage your custom builds.</p>
+                </header>
+
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="email">CLIENT ID / EMAIL</label>
+                        <input type="email" id="email" placeholder="client_01@casa-acero.com" required>
+                        <div class="focus-line"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">ACCESS CODE</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <div class="focus-line"></div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="initialize-btn">
+                        <span class="btn-text">INITIALIZE DEVICE</span>
+                        <span class="btn-glow"></span>
+                    </button>
+
+                    <p class="register-text">Don't have an account? <a href="signup.html">Request Access</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js + 3D Render -->
+    <script type="module" src="wheel3d.js"></script>
+    <script>
+        // Entrance Animations
+        window.addEventListener('load', () => {
+            gsap.from(".illustration-pane", { xPercent: -100, duration: 1.5, ease: "power4.inOut" });
+            gsap.from(".form-pane", { xPercent: 100, duration: 1.5, ease: "power4.inOut" });
+            gsap.from(".form-content > *", { opacity: 0, y: 30, duration: 1, stagger: 0.15, delay: 1, ease: "power3.out" });
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.2 });
+        });
+
+        document.querySelectorAll('a, button, input').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        // Authentication Logic
+        const loginForm = document.getElementById('login-form');
+        const initializeBtn = document.getElementById('initialize-btn');
+        const btnTextNode = initializeBtn.querySelector('.btn-text');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Visual feedback
+            btnTextNode.innerText = "AUTHENTICATING...";
+            initializeBtn.style.opacity = "0.7";
+            initializeBtn.style.pointerEvents = "none";
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(API_BASE_URL + '/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Store user data
+                    localStorage.setItem('userName', data.name);
+                    localStorage.setItem('userEmail', data.email);
+                    localStorage.setItem('userAvatar', data.avatar || '');
+                    localStorage.setItem('userRole', data.role || 'customer');
+                    localStorage.setItem('authAction', 'login');
+
+                    // Play exit animation and redirect
+                    gsap.to(".form-pane", { xPercent: 100, duration: 1, ease: "power4.in" });
+                    gsap.to(".illustration-pane", {
+                        xPercent: -100,
+                        duration: 1,
+                        ease: "power4.in",
+                        onComplete: () => {
+                            if (data.role === 'seller') {
+                                window.location.href = 'seller.html';
+                            } else {
+                                window.location.href = 'welcome.html';
+                            }
+                        }
+                    });
+                } else {
+                    alert(data.detail || "Access Denied. Invalid Authorization Code.");
+                    btnTextNode.innerText = "INITIALIZE DEVICE";
+                    initializeBtn.style.opacity = "1";
+                    initializeBtn.style.pointerEvents = "auto";
+                }
+            } catch (err) {
+                console.error("Auth Error:", err);
+                alert("Manufacturing grid connection timeout. Check grid status.");
+                btnTextNode.innerText = "INITIALIZE DEVICE";
+                initializeBtn.style.opacity = "1";
+                initializeBtn.style.pointerEvents = "auto";
+            }
+        });
+    </script>
+</body>
+
+</html>

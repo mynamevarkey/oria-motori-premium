@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Car - Flowing Menu</title>
+    <link rel="stylesheet" href="selection.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="api-config.js"></script>
+</head>
+
+<body style="margin: 0; background-color: #060010; font-family: 'Inter', sans-serif; overflow: hidden;">
+
+    <!-- Dynamic Glassy Background layer -->
+    <div id="dynamic-bg"
+        style="position: fixed; top: -5%; left: -5%; width: 110%; height: 110%; z-index: -1; background-size: cover; background-position: center; filter: blur(35px) brightness(0.6); opacity: 0; transition: opacity 0.6s ease; pointer-events: none;">
+    </div>
+
+    <div style="height: 100vh; position: relative;">
+        <div class="menu-wrap" style="background-color: transparent; opacity: 1; pointer-events: auto;" id="menu-wrap">
+            <nav class="menu" id="flowing-menu">
+                <!-- Items injected by JS -->
+            </nav>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="selection.js"></script>
+</body>
+
+</html>
